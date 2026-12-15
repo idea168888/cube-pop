@@ -1,0 +1,110 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>玩轉魔方 • Cube Pop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#232044;background:#fff9ea radial-gradient(#eadfca 1px,transparent 1.4px) 0 0/18px 18px;font: bold 15px Arial,"Microsoft JhengHei",sans-serif}header,main,footer{width:min(1100px,94%);margin:auto}header,section,.row,footer{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between;padding:24px 0}h1{font-size:clamp(23px,4vw,36px);margin:0;letter-spacing:1px;text-shadow:2px 2px #ffb8c7}i{display:grid;place-items:center;width:46px;height:46px;background:#ffda47;transform:rotate(-9deg);font:900 17px Arial;border:3px solid;border-radius:13px;box-shadow:3px 3px #252246}small{letter-spacing:2px;color:#6944bc}button,select{font:inherit;color:inherit;border:2px solid #272348;border-radius:12px;background:white;padding:10px;cursor:pointer;box-shadow:0 3px #272348;transition:.13s}button:hover{background:#ffe576;color:#232044}button:active{transform:translateY(3px);box-shadow:none}main{display:grid;grid-template-columns:1.48fr 1fr;gap:24px}article,aside,dialog{border:3px solid #272348;box-shadow:5px 6px #272348;border-radius:26px;background:white;overflow:hidden}article{position:relative;display:flex;flex-direction:column;background:#c8b8ff}section{justify-content:space-between;padding:18px;z-index:1}section button{padding:7px 11px}.stage{position:relative;flex:1;min-height:350px;background:radial-gradient(ellipse closest-side at 50% 86%,#7860c575,transparent 90%)}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;inset:0}svg{position:absolute;width:100%;height:100%;pointer-events:none}#msg{text-align:center;padding:8px;min-height:38px}article .row{justify-content:center;padding:15px;background:#f6f1ff;border-top:2px solid}aside{padding:22px}nav,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}nav button{padding:11px 0}.on,.purple{background:#7047e8;color:white}.yellow{background:#ffdb52}.mint{background:#79e3c6}h2{font-size:21px;margin:20px 0 8px}p,footer{color:#605c78;line-height:1.6;font-size:14px}p{margin:7px 0 13px}.row>*{flex:1;min-width:0}.grid{grid-template-columns:repeat(6,1fr);gap:7px;margin:12px 0 18px}.grid button{padding:9px 0;font-size:18px}hr{border:1px dashed #e3ddf1;margin:20px 0 14px}select{width:100%;margin:5px 0 12px}input{accent-color:#7144de;min-width:60px;width:100%}label{display:flex;gap:12px;align-items:center;white-space:nowrap;margin-top:17px}output{width:52px;color:#6331cd}#seq{background:#f3efff;border-radius:12px;padding:10px;line-height:1.7;margin:10px 0;font: bold 16px/1.8 monospace;max-height:85px;overflow:auto}mark{background:#ffda47;padding:3px}dialog{width:min(440px,92%);color:inherit}dialog::backdrop{background:#23174988}#stats{font:bold 18px monospace}body.big main{display:block}body.big article{height:88vh}body.big aside{margin:24px auto;max-width:650px}body.big header{display:none}#mini{display:none}body.big #mini{display:flex;justify-content:center;align-items:center;padding:9px;gap:14px}#mini input{width:120px}
+@media(max-width:820px){main{grid-template-columns:1fr;gap:16px}header{padding:14px 0}header small{display:none}.stage{min-height:260px;height:36vh;flex:auto}aside,section{padding:13px}article .row{padding:10px;gap:6px}button{padding:9px 6px}footer{font-size:12px}#stats{font-size:15px}body.big .stage{height:auto}i{width:37px;height:37px;font-size:14px}}
+</style>
+<header><div class=row style="display:flex;white-space:nowrap"><i style="flex:none">•ᴗ•</i><h1>玩轉魔方</h1></div><small>C U B E　P O P</small><button onclick="help.showModal()">？ 玩法說明</button></header>
+<main><article>
+<svg viewBox="0 0 600 600" preserveAspectRatio="none"><defs><pattern id="lines" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="6" height="13" fill="#fff2af"/></pattern></defs>
+<circle cx="15" cy="160" r="85" fill="url(#lines)"/><circle cx="582" cy="445" r="73" fill="none" stroke="#ff9dbf" stroke-width="29"/>
+<g stroke="#272348" stroke-width="4" stroke-linejoin="round"><path fill="#ffdd51" d="M488 97l16 26 30 6-24 20 3 30-27-15-29 12 8-31-21-22 32-2Z"/><path fill="none" d="M472 137l7 4-7 3m25-6l-6 4 6 3m-17 5q5 9 11 0"/>
+<g transform="translate(74 418) rotate(-14)"><rect width="69" height="62" rx="16" fill="#74e5c9"/><path d="M19 23v7m31-7v7m-23 3q8 15 16 0" fill="none"/><path stroke="#ff7799" d="M10 36h10m29 0h10"/></g>
+<path fill="none" d="M522 269l14-14 14 14 14-14 14 14M26 328l11-11 11 11 11-11 11 11"/><path fill="white" d="M123 178l6 15 14 5-14 5-6 15-6-15-14-5 14-5ZM446 381l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/></g></svg>
+<section><span id=stats>0 步 · 0.0 s</span><div><button onclick="home()">視角歸位</button> <button onclick="document.body.classList.toggle('big');this.textContent=document.body.className?'退出投影':'⛶ 投影'">⛶ 投影</button></div></section>
+<div class=stage><canvas id=c></canvas></div><div id=msg>滑動色塊轉一層，拖曳空白處換視角</div>
+<div id=mini><button onclick="play()">播放 / 暫停</button><input aria-label="投影速度" type=range min=1 max=16 value=4 oninput="speed.value=this.value;speed.oninput()"></div>
+<div class=row><button class=yellow onclick="mix()">⤨ 打亂</button><button onclick="undo()">↶ 上一步</button><button class=mint onclick="solve()">▶ 復原示範</button><button onclick="reset()">重設</button></div>
+</article><aside>
+<nav><button onclick="mode(0)">自由玩</button><button onclick="mode(1)">速解教室</button><button onclick="mode(2)">限時挑戰</button></nav>
+<h2 id=title1></h2><p id=intro></p><div id=tasks></div>
+<div style="display:flex;justify-content:space-between"><b>轉動面</b><span style="color:#6e6490;font-size:13px">上排順時針　下排逆時針</span></div><div class=grid id=keys></div><hr>
+<b>動畫示範</b><select id=lesson onchange="prepare()"></select>
+<div id=seq></div><div class=row><button onclick="step(-1)">◀ 上一步</button><button class=purple id=go onclick="play()">▶ 播放</button><button onclick="step(1)">下一步 ▶</button></div>
+<label>轉動速度<input id=speed type=range min=1 max=16 value=4 oninput="rate.textContent=this.value/4+'×';document.querySelector('#mini input').value=this.value"><output id=rate>1×</output></label>
+</aside></main>
+<footer><span>✦　拖曳看六面　·　鍵盤 R L U D F B，按住 Shift 反轉</span><b>(๑˃̵ᴗ˂̵)و</b></footer>
+<dialog id=help><h2>第一次玩？從這裡開始！</h2><p>先按「打亂」，再想辦法讓六面各自同色。拖曳背景可上下左右翻看。滑動外圈色塊可轉動一層，中心線請改用按鍵。</p><p>視角歸位後，R 右、L 左、U 上、D 下、F 前、B 後。正對該面看，字母表示順時針 90°，加 ′ 逆轉，加 2 轉半圈。轉動視角不會更改代號。</p><p>選公式會重新布置方塊。速解題從指定局面開始，試著照黃色標記按鍵。復原示範會倒推本局操作。投影前先選好公式。</p><button class=yellow onclick="help.close()">開始玩！</button></dialog>
+<script>
+const ctx=c.getContext('2d'),faces='RLUDFB',cols=['#ff526a','#ff9037','#ffdf42','#fffefa','#37dfae','#478dff'],pi=Math.PI
+let yaw,pitch,tiles=[],hits=[],anim=null,hist=[],steps=0,start=0,elapsed=0,m=0,plan=[],idx=0,run=false,auto=false,goal='',drag
+function rot(v,a,r){let p=v.slice(),b=(a+1)%3,d=(a+2)%3;p[b]=v[b]*Math.cos(r)-v[d]*Math.sin(r);p[d]=v[d]*Math.cos(r)+v[b]*Math.sin(r);return p}
+function view(v){return rot(rot(v,1,yaw),0,pitch)}
+function home(){yaw=-.61;pitch=.48;draw()}
+function draw(){
+let w=c.clientWidth,h=c.clientHeight,s=Math.min(w,h)/5.7,k=Math.min(devicePixelRatio,2)
+if(c.width!=Math.round(w*k)||c.height!=Math.round(h*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}
+ctx.setTransform(k,0,0,k,w*k/2,h*k/2);ctx.clearRect(-w,-h,w*2,h*2);hits=[]
+let list=[]
+for(let t of tiles){
+let moving=anim&&t.p[anim.a]==anim.sign, map=v=>view(moving?rot(v,anim.a,anim.r):v)
+let n=map(t.n);if(n[2]<.001)continue
+let a=t.n.findIndex(Boolean),u=[0,0,0],v=u.slice();u[(a+1)%3]=1;v[(a+2)%3]=1
+let p=map(t.p.map((x,i)=>x+t.n[i]*.5))
+list.push({p,u:map(u),v:map(v),t})}
+for(let {p,u,v,t} of list.sort((a,b)=>a.p[2]-b.p[2])){
+ctx.setTransform(u[0]*s*k,-u[1]*s*k,v[0]*s*k,-v[1]*s*k,(w/2+p[0]*s)*k,(h/2-p[1]*s)*k)
+ctx.fillStyle='#222039';ctx.beginPath();ctx.roundRect(-.511,-.511,1.022,1.022,.055);ctx.fill()
+if(t.i<0)continue
+ctx.fillStyle=cols[t.i];ctx.beginPath();ctx.roundRect(-.45,-.45,.9,.9,.115);ctx.fill();ctx.strokeStyle='#ffffff55';ctx.lineWidth=.034;ctx.stroke()
+hits.push({t,inv:ctx.getTransform().inverse(),k})}}
+function init(){
+tiles=[]
+for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)for(let i=0;i<6;i++){let n=[0,0,0],p=[x,y,z],a=i>>1;n[a]=i%2?-1:1;tiles.push({p,n,i:p[a]==n[a]?i:-1})}}
+function spec(f){let i=faces.indexOf(f[0]),sign=i%2?-1:1;return {a:i>>1,sign,r:0,end:-sign*pi/2*(f[1]=='2'?2:f[1]?-1:1)}}
+function apply(f){let {a,sign,end}=spec(f);for(let t of tiles)if(t.p[a]==sign)for(let key of ['p','n'])t[key]=rot(t[key],a,end).map(Math.round)}
+function inv(f){return f[1]=='2'?f:f[1]?f[0]:f+"'"}
+function solved(){return new Set(tiles.filter(t=>t.i>=0).map(t=>t.n.join()+':'+t.i)).size==6}
+function tick(){if(start)elapsed=(performance.now()-start)/1000;stats.textContent=steps+' 步 · '+(m==2&&start?Math.max(0,60-elapsed).toFixed(1)+' 秒剩餘':elapsed.toFixed(1)+' s');if(start&&m==2&&elapsed>=60){start=0;msg.textContent='時間到！按打亂再挑戰一次';goal='end'}}
+setInterval(tick,100)
+function turn(f,done){
+if(anim)return
+let obj=anim=spec(f),last=performance.now(),z=0
+function frame(now){if(anim!==obj)return
+z=Math.min(1,z+Math.max(0,now-last)*speed.value/(4*(f[1]=='2'?650:420)));last=now;obj.r=obj.end*z*z*(3-2*z);draw()
+if(z<1)return requestAnimationFrame(frame)
+apply(f);anim=null;draw();done();tick();refresh();if(run)next()}
+requestAnimationFrame(frame)}
+function manual(f){
+if(anim||goal=='end')return
+run=false;if(!start)start=performance.now()-elapsed*1000
+let match=plan[idx]==f&&!auto
+if(!match&&plan[idx]==f[0]+"2"&&!auto){plan.splice(idx,1,f,f);match=true}if(!match){plan=[];idx=0;auto=false}
+turn(f,()=>{steps++;hist.push(f);if(match)idx++
+let win=solved()||goal=='face'&&tiles.filter(t=>t.i==2).every(t=>t.n[1]==1)
+if(win){start=0;msg.textContent=solved()?'六面完成！(≧▽≦)':'黃色單面完成！٩(ˊᗜˋ*)و'}else msg.textContent='剛轉了 '+f+'　'+(match&&plan[idx]?'接著試 '+plan[idx]:'( •̀ᴗ•́ )و')})}
+function reset(){anim=null;start=elapsed=steps=idx=0;run=auto=false;goal='';hist=[];plan=[];init();home();tick();refresh();msg.textContent='滑動色塊轉一層，拖曳空白處換視角'}
+function mix(n=18,g=''){reset();goal=g;while(hist.length<n){let f=faces[Math.floor(Math.random()*6)];if(hist.at(-1)?.[0]==f)continue;if(Math.random()<.5)f+="'";apply(f);hist.push(f)}
+draw();msg.textContent=g=='face'?'讓九格黃色都回到上面！':'已打亂 '+n+' 步，第一次轉動開始計時';if(m==2)start=performance.now()}
+function undo(){if(anim||!hist.length)return;run=false;plan=[];idx=0;turn(inv(hist.at(-1)),()=>{hist.pop();steps=Math.max(0,steps-1);if(solved())start=0;msg.textContent='已退回一步'})}
+const lessons=[
+['右手四步循環',"R U R' U'",'右上、頂左、右下、頂右。重複六組回原位。'],
+['頂層十字',"F R U R' U' F'",'觀察頂面黃線，轉完六步會出現黃色十字。'],
+['小魚翻色 · Sune',"R U R' U R U2 R'",'看準頂面的黃色角塊，將整個頂面翻黃。'],
+['反小魚 · Anti-Sune',"R U2 R' U' R U' R'",'先把頂面轉半圈，再留意三顆黃色角塊。'],
+['換角換邊 · T Perm',"R U R' U' R' F R2 U' R' U' R U R' F'",'觀察右邊兩顆角塊和左右兩顆邊塊的交換。'],
+['棋盤格花樣','R2 L2 U2 D2 F2 B2','每面都轉半圈，讓相對面的顏色交錯。'],
+['花式轉動',"U D' R L' F B' U D'",'看看中心和外圈的顏色怎麼變化。']]
+lessons.forEach(([name,f],i)=>lesson.add(new Option(name+'　·　'+f.split(' ').length+' 步',i)))
+function prepare(){reset();let j=+lesson.value;plan=lessons[j][1].split(' ');if(j>0&&j<5){hist=plan.slice().reverse().map(inv);hist.forEach(apply)}msg.textContent=lessons[j][2];draw();refresh()}
+function refresh(){seq.innerHTML=plan.length?plan.map((f,i)=>i==idx?'<mark>'+f+'</mark>':f).join(' '):hist.slice(-10).join(' ')||'選擇公式，按 ▶ 開始示範';go.textContent=run?'Ⅱ 暫停':idx&&idx==plan.length?'↻ 重播':'▶ 播放';if(seq.querySelector('mark'))seq.scrollTop=seq.querySelector('mark').offsetTop-seq.offsetTop}
+function solve(){if(anim)return;if(solved()){msg.textContent='已經完成囉！先打亂再試試';return}start=0;goal='';auto=true;plan=hist.slice().reverse().map(inv);idx=0;run=true;next()}
+function next(){if(anim)return;if(idx>=plan.length){run=false;msg.textContent=solved()?'六面復原完成！(≧▽≦)':'示範完成！拖曳看看其他面';refresh();return}
+let f=plan[idx];msg.textContent=(idx+1)+' / '+plan.length+'　'+'右左上下前後'[faces.indexOf(f[0])]+'面'+(f[1]=='2'?'轉半圈':f[1]?'逆時針':'順時針')+'　'+f;refresh()
+turn(f,()=>{idx++;if(auto)hist.pop();else hist.push(f);if(idx==plan.length&&!run)msg.textContent='完成！(≧▽≦)'})}
+function play(){if(run){run=false;refresh();return}if(anim)return
+if(idx>=plan.length){if(auto&&plan.length){hist=plan.slice().reverse().map(inv);init();hist.forEach(apply);idx=0}else prepare()}run=true;next()}
+function step(d){run=false;if(anim)return;if(!plan.length)prepare();if(d>0)next();else if(idx){let f=inv(plan[idx-1]);turn(f,()=>{idx--;if(auto)hist.push(f);else hist.pop();msg.textContent='已退回第 '+idx+' 步'})}}
+function mode(i){m=i;document.querySelectorAll('nav button').forEach((b,j)=>b.className=i==j?'on':'');title1.textContent=['隨手轉一轉 ✦','跟著公式練習 ✦','60 秒小挑戰 ✦'][i];intro.textContent=['試試打亂魔方，或按下方字母轉動指定面。','選一組公式，跟著黃色標記操作或播放動畫。','選題後立即倒數，試著在時間內完成目標。'][i];tasks.innerHTML=i==2?'<div class=row style="margin-bottom:18px"><button onclick="mix(5,\'face\')">黃色單面</button><button onclick="mix(3)">三步復原</button><button onclick="mix()">完整六面</button></div>':'';lesson.value=i==1?1:0;if(i==1)prepare();else reset()}
+for(let suffix of ['',"'"])for(let [i,f] of [...faces].entries()){let b=document.createElement('button');b.textContent=f+suffix;b.style.background=suffix?'white':cols[i]+'99';b.onclick=()=>manual(f+suffix);keys.append(b)}
+onkeydown=e=>{let f=e.key.toUpperCase();if(!help.open&&f.length==1&&faces.includes(f)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)manual(f+(e.shiftKey?"'":''))}
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);let hit=hits.slice().reverse().find(({inv,k})=>{let p=new DOMPoint(e.offsetX*k,e.offsetY*k).matrixTransform(inv);return Math.max(Math.abs(p.x),Math.abs(p.y))<.5});drag={x:e.clientX,y:e.clientY,hit}}
+c.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y
+if(!drag.hit){yaw+=dx*.012;pitch+=dy*.012;drag.x=e.clientX;drag.y=e.clientY;draw();return}
+if(Math.hypot(dx,dy)<16)return
+let {p,n}=drag.hit.t,best=-1,f
+for(let a=0;a<3;a++)if(!n[a]){let v=view(rot(n,a,pi/2)),dot=v[0]*dx-v[1]*dy,score=Math.abs(dot)/Math.max(.2,Math.hypot(v[0],v[1]));if(score>best){best=score;f=p[a]?faces[a*2+(p[a]<0?1:0)]+(dot*p[a]>0?"'":''):null}}
+drag=null;if(f)manual(f);else msg.textContent='請滑動外圈，或用字母鍵轉面'}
+c.onpointerup=c.onpointercancel=()=>drag=null
+new ResizeObserver(draw).observe(c);mode(0)
+</script></html>
+
