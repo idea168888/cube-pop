@@ -74,7 +74,7 @@ let win=solved()||goal=='face'&&tiles.filter(t=>t.i==2).every(t=>t.n[1]==1)
 if(win){start=0;msg.textContent=solved()?'六面完成！(≧▽≦)':'黃色單面完成！٩(ˊᗜˋ*)و'}else msg.textContent='剛轉了 '+f+'　'+(match&&plan[idx]?'接著試 '+plan[idx]:'( •̀ᴗ•́ )و')})}
 function reset(){anim=null;start=elapsed=steps=idx=0;run=auto=false;goal='';hist=[];plan=[];init();home();tick();refresh();msg.textContent='滑動色塊轉一層，拖曳空白處換視角'}
 function mix(n=18,g=''){reset();goal=g;while(hist.length<n){let f=faces[Math.floor(Math.random()*6)];if(hist.at(-1)?.[0]==f)continue;if(Math.random()<.5)f+="'";apply(f);hist.push(f)}
-draw();msg.textContent=g=='face'?'讓九格黃色都回到上面！':'已打亂 '+n+' 步，第一次轉動開始計時';if(m==2)start=performance.now()}
+draw();msg.textContent=g=='face'?'讓九格黃色都回到上面！':'已打亂 '+n+' 步'+(m==2?'，倒數開始！':'，第一次轉動開始計時');if(m==2)start=performance.now()}
 function undo(){if(anim||!hist.length)return;run=false;plan=[];idx=0;turn(inv(hist.at(-1)),()=>{hist.pop();steps=Math.max(0,steps-1);if(solved())start=0;msg.textContent='已退回一步'})}
 const lessons=[
 ['右手四步循環',"R U R' U'",'右上、頂左、右下、頂右。重複六組回原位。'],
@@ -93,7 +93,7 @@ let f=plan[idx];msg.textContent=(idx+1)+' / '+plan.length+'　'+'右左上下前
 turn(f,()=>{idx++;if(auto)hist.pop();else hist.push(f);if(idx==plan.length&&!run)msg.textContent='完成！(≧▽≦)'})}
 function play(){if(run){run=false;refresh();return}if(anim)return
 if(idx>=plan.length){if(auto&&plan.length){hist=plan.slice().reverse().map(inv);init();hist.forEach(apply);idx=0}else prepare()}run=true;next()}
-function step(d){run=false;if(anim)return;if(!plan.length)prepare();if(d>0)next();else if(idx){let f=inv(plan[idx-1]);turn(f,()=>{idx--;if(auto)hist.push(f);else hist.pop();msg.textContent='已退回第 '+idx+' 步'})}}
+function step(d){run=false;if(anim)return;if(!plan.length)prepare();start=0;if(d>0)next();else if(idx){let f=inv(plan[idx-1]);turn(f,()=>{idx--;if(auto)hist.push(f);else hist.pop();msg.textContent='已退回第 '+idx+' 步'})}}
 function mode(i){m=i;document.querySelectorAll('nav button').forEach((b,j)=>b.className=i==j?'on':'');title1.textContent=['隨手轉一轉 ✦','跟著公式練習 ✦','60 秒小挑戰 ✦'][i];intro.textContent=['試試打亂魔方，或按下方字母轉動指定面。','選一組公式，跟著黃色標記操作或播放動畫。','選題後立即倒數，試著在時間內完成目標。'][i];tasks.innerHTML=i==2?'<div class=row style="margin-bottom:18px"><button onclick="mix(5,\'face\')">黃色單面</button><button onclick="mix(3)">三步復原</button><button onclick="mix()">完整六面</button></div>':'';lesson.value=i==1?1:0;if(i==1)prepare();else reset()}
 for(let suffix of ['',"'"])for(let [i,f] of [...faces].entries()){let b=document.createElement('button');b.textContent=f+suffix;b.style.background=suffix?'white':cols[i]+'99';b.onclick=()=>manual(f+suffix);keys.append(b)}
 onkeydown=e=>{let f=e.key.toUpperCase();if(!help.open&&f.length==1&&faces.includes(f)&&!e.ctrlKey&&!e.metaKey&&!e.altKey)manual(f+(e.shiftKey?"'":''))}
@@ -107,4 +107,5 @@ drag=null;if(f)manual(f);else msg.textContent='請滑動外圈，或用字母鍵
 c.onpointerup=c.onpointercancel=()=>drag=null
 new ResizeObserver(draw).observe(c);mode(0)
 </script></html>
+
 
